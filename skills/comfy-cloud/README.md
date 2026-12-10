@@ -1,6 +1,6 @@
-# comfy-cloud: ComfyUI en RunPod o Vast.ai con Claude Code
+# comfy-cloud: ComfyUI en RunPod o Vast.ai con Claude Code o ChatGPT
 
-Skill de Claude Code que prepara ComfyUI en un pod de GPU que ya tienes rentado (RunPod o Vast.ai): descarga los modelos, sube los workflows, reinicia solo ComfyUI y comprueba que la interfaz los ve. **No genera imágenes** ni renta máquinas por su cuenta.
+Skill para Claude Code (también se instala con ChatGPT; ver «Opción C») que prepara ComfyUI en un pod de GPU que ya tienes rentado (RunPod o Vast.ai): descarga los modelos, sube los workflows, reinicia solo ComfyUI y comprueba que la interfaz los ve. **No genera imágenes** ni renta máquinas por su cuenta.
 
 Qué puede instalar:
 - **Paquetes listos**: Krea 2 (texto a imagen), MOSS-Image (texto a imagen) y FLUX.1 Dev + USO (imagen con referencia; licencia **no comercial**). Todos se bajan de repos públicos de Comfy-Org, sin token.
@@ -9,7 +9,7 @@ Qué puede instalar:
 
 ## Requisitos
 - Windows 10 u 11 con el **cliente OpenSSH** (en Windows 11 viene activado; si no: *Configuración → Aplicaciones → Características opcionales → Cliente OpenSSH*).
-- Claude Code (app de escritorio o CLI).
+- Claude Code (app de escritorio o CLI), o ChatGPT (ver «Opción C»).
 - Una cuenta en RunPod o Vast.ai con un pod/instancia de la plantilla de ComfyUI.
 - Conexión por **SSH** al pod. Si no tienes llave SSH, Claude te ayuda a crear una; si ya tienes, te pregunta cuál usar.
 - **Opcional**: Python 3.8 o superior (python.org, marcar «Add python.exe to PATH»). Solo sirve para revisar el plan en tu PC antes de subir nada.
@@ -17,9 +17,9 @@ Qué puede instalar:
 Solo funciona en Windows: los scripts `.ps1` (conexión, subida, API de RunPod) usan el OpenSSH y el cifrado de Windows.
 
 ## Instalación
-Elige **una** de las dos opciones (no las dos: tendrías la skill repetida).
+En Claude Code, elige **una** de las opciones A o B (no las dos: tendrías la skill repetida). Con ChatGPT, usa la C.
 
-**Opción A: como plugin, desde GitHub** (recomendada; se puede actualizar). En una terminal:
+**Opción A: como plugin, desde GitHub** (recomendada; se puede actualizar; el plugin es solo para Claude Code). En una terminal:
 ```powershell
 claude plugin marketplace add Cosas-de-IA/comfy-cloud
 ```
@@ -33,7 +33,17 @@ O dentro de Claude Code: `/plugin marketplace add Cosas-de-IA/comfy-cloud` y des
 Expand-Archive "$env:USERPROFILE\Downloads\comfy-cloud.zip" "$env:USERPROFILE\.claude\skills" -Force
 ```
 
-**Primer uso.** Abre Claude Code y escribe, por ejemplo: «Prepara mi pod de RunPod con Krea 2» (o `/comfy-cloud:comfy-cloud` si la instalaste como plugin, `/comfy-cloud` si fue con el zip). La primera vez, Claude te guía para:
+**Opción C: con ChatGPT.** Pásale a ChatGPT el enlace del repo (https://github.com/Cosas-de-IA/comfy-cloud) y pídele que descargue e instale la skill (la carpeta `skills/comfy-cloud`). Después pídele que la use para preparar tu pod. Por ejemplo:
+
+> Descarga la skill de https://github.com/Cosas-de-IA/comfy-cloud (la carpeta skills/comfy-cloud) e instálala.
+
+Y cuando termine:
+
+> Usa la skill comfy-cloud para preparar mi pod de RunPod con Krea 2.
+
+Probado en: ChatGPT de escritorio y Codex (app). Descarga e instala la skill; después hay que pedirle que la use.
+
+**Primer uso.** Abre Claude Code y escribe, por ejemplo: «Prepara mi pod de RunPod con Krea 2» (o `/comfy-cloud:comfy-cloud` si la instalaste como plugin, `/comfy-cloud` si fue con el zip). En ChatGPT, pídele que use la skill comfy-cloud, como en la opción C. La primera vez, Claude te guía para:
 - elegir la carpeta de tus datos (por defecto `Documentos\ComfyUI-Cloud`);
 - crear o elegir tu llave SSH y pegar la parte pública en RunPod o Vast (te explica qué es y dónde va);
 - opcional, guardar tu API key de RunPod con `set-runpod-key.ps1`: Claude te da el comando exacto y tú lo ejecutas en tu terminal (la key nunca va en el chat).
