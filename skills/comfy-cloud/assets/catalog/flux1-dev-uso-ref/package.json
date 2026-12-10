@@ -1,0 +1,55 @@
+{
+  "id": "flux1-dev-uso-ref",
+  "title": "FLUX.1 Dev + USO - imagen con referencia de personaje/estilo",
+  "min_comfyui": null,
+  "notes": [
+    "Repos publicos de Comfy-Org (sin aceptar terminos ni token).",
+    "FLUX.1 [dev] usa la FLUX.1 [dev] Non-Commercial License: uso no comercial.",
+    "Los repos se renombraron (flux1-dev -> Flux-1-Dev, USO_1.0_Repackaged -> USO-1.0); el workflow trae los enlaces viejos, que redirigen. Se usan los nuevos.",
+    "El checkpoint fp8 ya incluye text encoders y VAE."
+  ],
+  "source": {
+    "workflow": "https://github.com/Comfy-Org/workflow_templates/blob/3e3621bf0c7753293735cca0337e60607d329e19/templates/flux1_dev_uso_reference_image_gen.json",
+    "hf_gated": false,
+    "checked": "2026-12-08"
+  },
+  "total_gb": 18.6,
+  "models": [
+    {
+      "name": "flux1-dev-fp8.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Flux-1-Dev/resolve/main/flux1-dev-fp8.safetensors",
+      "target": "models/checkpoints/flux1-dev-fp8.safetensors",
+      "sha256": "8e91b68084b53a7fc44ed2a3756d821e355ac1a7b6fe29be760c1db532f3d88a",
+      "bytes": 17246524772,
+      "token_env": null
+    },
+    {
+      "name": "sigclip_vision_patch14_384.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/sigclip_vision_384/resolve/main/sigclip_vision_patch14_384.safetensors",
+      "target": "models/clip_vision/sigclip_vision_patch14_384.safetensors",
+      "sha256": "1fee501deabac72f0ed17610307d7131e3e9d1e838d0363aa3c2b97a6e03fb33",
+      "bytes": 856505640,
+      "token_env": null
+    },
+    {
+      "name": "uso-flux1-dit-lora-v1.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/USO-1.0/resolve/main/split_files/loras/uso-flux1-dit-lora-v1.safetensors",
+      "target": "models/loras/uso-flux1-dit-lora-v1.safetensors",
+      "sha256": "a03fa8430997f1c371c2471b133bdc03433a50564e0a29c096217077b0309e41",
+      "bytes": 478187816,
+      "token_env": null
+    },
+    {
+      "name": "uso-flux1-projector-v1.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/USO-1.0/resolve/main/split_files/model_patches/uso-flux1-projector-v1.safetensors",
+      "target": "models/model_patches/uso-flux1-projector-v1.safetensors",
+      "sha256": "9a0dfcd6644e3acaf6995625562ab0af1f9cf048bf739c7e5822ee106fb44311",
+      "bytes": 21548200,
+      "token_env": null
+    }
+  ],
+  "nodes": [],
+  "workflows": [
+    "flux1_dev_uso_reference_image_gen.json"
+  ]
+}

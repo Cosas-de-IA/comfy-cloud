@@ -1,0 +1,41 @@
+{
+  "id": "moss-image-t2i",
+  "title": "MOSS-Image SFT - texto a imagen",
+  "min_comfyui": "0.42.0",
+  "source": {
+    "workflow": "https://github.com/Comfy-Org/workflow_templates/blob/3e3621bf0c7753293735cca0337e60607d329e19/templates/image_moss_image_t2i.json",
+    "hf_gated": false,
+    "checked": "2026-12-08"
+  },
+  "total_gb": 13.01,
+  "models": [
+    {
+      "name": "moss_image_sft_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "target": "models/diffusion_models/moss_image_sft_int8_convrot.safetensors",
+      "sha256": "b4d1475bc7eeffd7b809e82ea13a1fba1fb85c4e18365af3813722faa5c0fe4f",
+      "bytes": 5413698958,
+      "token_env": null
+    },
+    {
+      "name": "qwen3.5_9b_w4a8_gptq.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "target": "models/text_encoders/qwen3.5_9b_w4a8_gptq.safetensors",
+      "sha256": "4cc6a1543ad2061806da46f35f90cadb4801dcba246c44782cf42ec0feb6407c",
+      "bytes": 7343591088,
+      "token_env": null
+    },
+    {
+      "name": "flux2-vae_small.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors",
+      "target": "models/vae/flux2-vae_small.safetensors",
+      "sha256": "d8d52ba036475f5fb07c8b435e176d3d97ebfa82f0d1a1c317f9cc1e25bd013b",
+      "bytes": 249521340,
+      "token_env": null
+    }
+  ],
+  "nodes": [],
+  "workflows": [
+    "image_moss_image_t2i.json"
+  ]
+}

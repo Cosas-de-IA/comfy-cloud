@@ -1,0 +1,10 @@
+{
+  "name": "comfy-cloud",
+  "version": "1.0.0",
+  "description": "Prepara ComfyUI en un pod de GPU en la nube (RunPod o Vast.ai) desde Windows: instala paquetes predefinidos, los modelos de cualquier workflow o un perfil propio con LoRAs, y valida que la interfaz los vea.",
+  "author": { "name": "Cosas de IA" },
+  "homepage": "https://github.com/Cosas-de-IA/comfy-cloud",
+  "repository": "https://github.com/Cosas-de-IA/comfy-cloud",
+  "license": "MIT",
+  "keywords": ["comfyui", "runpod", "vast.ai", "gpu", "ssh"]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "cosas-de-ia",
+  "owner": { "name": "Cosas de IA" },
+  "metadata": { "description": "Skills de Claude Code del canal Cosas de IA." },
+  "plugins": [
+    {
+      "name": "comfy-cloud",
+      "source": "./",
+      "description": "Prepara ComfyUI en un pod de RunPod o Vast.ai desde Windows (solo Claude Code)."
+    }
+  ]
+}

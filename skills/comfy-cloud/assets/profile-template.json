@@ -1,0 +1,25 @@
+{
+  "id": "plantilla-v1",
+  "description": "Plantilla: copia esta carpeta, renombrala y ajusta. 'include' toma paquetes del catalogo de la skill (krea2-t2i, moss-image-t2i, flux1-dev-uso-ref). Pon en 'models' solo lo tuyo (LoRAs). token_env: null si el repo es publico; HF_TOKEN o CIVITAI_TOKEN si es privado. Borra lo que no uses.",
+  "comfy_default": "/workspace/runpod-slim/ComfyUI",
+  "comfy_port": 8188,
+  "include": ["krea2-t2i"],
+  "models_from_workflows": true,
+  "local_assets": {
+    "MiPersonaje LoRA": "D:/ruta/local/mi_personaje_lora.safetensors"
+  },
+  "models": [
+    {
+      "name": "MiPersonaje LoRA",
+      "url": "https://huggingface.co/USUARIO/REPO/resolve/main/mi_personaje_lora.safetensors",
+      "target": "models/loras/mi_personaje_lora.safetensors",
+      "sha256": null,
+      "token_env": null
+    }
+  ],
+  "nodes": [],
+  "llm": [],
+  "qwenvl_registry": null,
+  "local_nodes": [],
+  "workflows": []
+}
