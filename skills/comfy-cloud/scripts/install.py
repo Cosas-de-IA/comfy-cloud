@@ -680,15 +680,20 @@ def main():
             for wf in profile['workflow_files']:
                 if wf['name'] not in listed:
                     report['missing'].append('La interfaz no muestra el workflow ' + wf['name'])
+        # Los nodos registran sus carpetas con el nombre que quieren (SeedVR2: models/SEEDVR2 en disco,
+        # 'seedvr2' en la API): buscar la carpeta de la API sin distinguir mayusculas.
+        registered = local_json('http://127.0.0.1:%d/api/models' % port)
+        registered = {f.lower(): f for f in registered if isinstance(f, str)} if isinstance(registered, list) else {}
         folders = {}
         for item in profile['models']:
             parts = Path(item['target']).parts
             if len(parts) < 3 or parts[0] != 'models':
                 continue
             if parts[1] not in folders:
-                folders[parts[1]] = local_json('http://127.0.0.1:%d/api/models/%s' % (port, urllib.parse.quote(parts[1])))
+                api_folder = parts[1] if parts[1] in registered.values() else registered.get(parts[1].lower(), parts[1])
+                folders[parts[1]] = local_json('http://127.0.0.1:%d/api/models/%s' % (port, urllib.parse.quote(api_folder)))
                 if not isinstance(folders[parts[1]], list):
-                    report['missing'].append('La API /api/models/%s no respondio: no se pudo comprobar que la interfaz vea esos modelos' % parts[1])
+                    report['missing'].append('La API /api/models/%s no respondio: no se pudo comprobar que la interfaz vea esos modelos' % api_folder)
             visible = folders[parts[1]]
             name = '/'.join(parts[2:])
             if isinstance(visible, list):
